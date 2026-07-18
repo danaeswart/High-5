@@ -1,0 +1,16 @@
+.departure-timer-panel__time {
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+
+.departure-timer-panel__sublabel {
+  margin-top: 2px;
+}
+
+.departure-timer-panel__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}

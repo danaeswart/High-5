@@ -1,0 +1,25 @@
+.herd-pool-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) 0;
+}
+
+.herd-pool-row + .herd-pool-row {
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.herd-pool-row__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.herd-pool-row__count {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}

@@ -1,0 +1,18 @@
+.progress-bar {
+  width: 100%;
+}
+
+.progress-bar__track {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.progress-bar__fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-green);
+  transition: width 0.3s ease;
+}

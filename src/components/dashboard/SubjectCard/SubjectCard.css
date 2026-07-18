@@ -1,0 +1,66 @@
+.subject-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  text-align: left;
+  width: 100%;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-subtle);
+  background-color: var(--color-bg-panel-raised);
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+
+.subject-card:hover {
+  border-color: var(--color-accent-green-border);
+}
+
+.subject-card:active {
+  transform: translateY(1px);
+}
+
+.subject-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.subject-card__name {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.subject-card__rarity-counts {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.subject-card__rarity-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.subject-card__clearance {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.subject-card__clearance-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.subject-card__clearance-value {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}

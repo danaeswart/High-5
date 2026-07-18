@@ -1,0 +1,4 @@
+.herd-pool-panel__list {
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,59 @@
+.rarity-icon {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+
+.rarity-icon--common {
+  background-color: var(--color-rarity-common);
+}
+
+.rarity-icon--uncommon {
+  background-color: var(--color-rarity-uncommon);
+}
+
+.rarity-icon--rare {
+  background-color: var(--color-rarity-rare);
+}
+
+.rarity-icon--legendary {
+  background-color: var(--color-rarity-legendary);
+}
+
+/* ---- Shapes ---- */
+.rarity-icon--circle {
+  border-radius: 50%;
+}
+
+.rarity-icon--triangle {
+  width: 0;
+  height: 0;
+  background-color: transparent !important;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 9px solid var(--color-rarity-uncommon);
+}
+
+.rarity-icon--square {
+  border-radius: 2px;
+}
+
+.rarity-icon--star {
+  background-color: transparent !important;
+  clip-path: polygon(
+    50% 0%,
+    64% 35%,
+    100% 38%,
+    72% 60%,
+    82% 96%,
+    50% 76%,
+    18% 96%,
+    28% 60%,
+    0% 38%,
+    36% 35%
+  );
+  background-color: var(--color-rarity-legendary) !important;
+  width: 12px;
+  height: 12px;
+}

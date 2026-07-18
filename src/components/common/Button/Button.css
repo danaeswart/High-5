@@ -1,0 +1,75 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.button--full-width {
+  width: 100%;
+}
+
+/* ---- Sizes ---- */
+.button--sm {
+  padding: 8px var(--space-md);
+  font-size: var(--font-size-xs);
+}
+
+.button--md {
+  padding: 10px var(--space-md);
+  font-size: var(--font-size-sm);
+}
+
+.button--lg {
+  padding: 16px var(--space-md);
+  font-size: var(--font-size-md);
+}
+
+/* ---- Variants ---- */
+.button--solid-orange {
+  background-color: var(--color-accent-orange);
+  color: var(--color-text-on-accent);
+  box-shadow: var(--shadow-button);
+}
+
+.button--solid-orange:hover:not(:disabled) {
+  background-color: var(--color-accent-orange-hover);
+}
+
+.button--solid-green {
+  background-color: var(--color-accent-green);
+  color: var(--color-text-on-accent);
+  box-shadow: var(--shadow-button);
+}
+
+.button--solid-green:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.button--outline-green {
+  background-color: transparent;
+  color: var(--color-accent-green);
+  border: 1px solid var(--color-accent-green-border);
+}
+
+.button--outline-green:hover:not(:disabled) {
+  background-color: var(--color-accent-green-soft);
+}
+
+.button__icon {
+  display: inline-flex;
+  align-items: center;
+}
