@@ -7,7 +7,7 @@ import "./Button.css";
  *
  * @param {object} props
  * @param {React.ReactNode} props.children - Button label.
- * @param {"solid-orange"|"solid-green"|"outline-green"} [props.variant="outline-green"] - Visual style.
+ * @param {"solid-orange"|"solid-green"|"outline-green"|"solid-red"} [props.variant="outline-green"] - Visual style.
  * @param {"sm"|"md"|"lg"} [props.size="md"] - Button size.
  * @param {React.ReactNode} [props.icon] - Optional leading icon element.
  * @param {boolean} [props.fullWidth=false] - Stretch to fill parent width.

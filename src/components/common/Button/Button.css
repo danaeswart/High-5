@@ -69,6 +69,16 @@
   background-color: var(--color-accent-green-soft);
 }
 
+.button--solid-red {
+  background-color: var(--color-accent-red);
+  color: #fff;
+  box-shadow: var(--shadow-button);
+}
+
+.button--solid-red:hover:not(:disabled) {
+  background-color: var(--color-accent-red-hover);
+}
+
 .button__icon {
   display: inline-flex;
   align-items: center;

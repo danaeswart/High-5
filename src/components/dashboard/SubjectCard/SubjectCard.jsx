@@ -1,15 +1,17 @@
 import "./SubjectCard.css";
 import { Badge, ProgressBar } from "../../common";
 import RarityIcon from "../RarityIcon";
+import AvatarThumbnail from "../AvatarThumbnail";
 
 /**
  * SubjectCard
  * Summary card for a single abduction subject, shown in the "Live
- * Subjects" grid. Displays the subject's name, tier, collected cow
- * rarity counts, and progress toward their next clearance tier.
+ * Subjects" grid. Displays the subject's avatar, name, tier, collected
+ * cow rarity counts, and progress toward their next clearance tier.
  *
  * @param {object} props
  * @param {string} props.name - Subject's display name.
+ * @param {string} [props.imageSrc] - Avatar artwork for this subject.
  * @param {string} props.tierLabel - Tier badge text, e.g. "Tier 2".
  * @param {{ common: number, uncommon: number, rare: number, legendary: number }} props.rarityCounts - Collected cow counts by rarity.
  * @param {number} props.clearanceCurrent - Current clearance progress value.
@@ -18,6 +20,7 @@ import RarityIcon from "../RarityIcon";
  */
 function SubjectCard({
   name,
+  imageSrc,
   tierLabel,
   rarityCounts,
   clearanceCurrent,
@@ -27,7 +30,10 @@ function SubjectCard({
   return (
     <button type="button" className="subject-card" onClick={onSelect}>
       <div className="subject-card__header">
-        <span className="subject-card__name">{name}</span>
+        <div className="subject-card__identity">
+          <AvatarThumbnail imageSrc={imageSrc} name={name} size="sm" />
+          <span className="subject-card__name">{name}</span>
+        </div>
         <Badge tone="success">{tierLabel}</Badge>
       </div>
 

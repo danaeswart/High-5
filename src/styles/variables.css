@@ -20,6 +20,8 @@
   --color-accent-green: #3ee66f;
   --color-accent-green-soft: rgba(62, 230, 111, 0.14);
   --color-accent-green-border: rgba(62, 230, 111, 0.4);
+  --color-accent-red: #e5484d;
+  --color-accent-red-hover: #ff6167;
 
   /* ---- Rarity colors ---- */
   --color-rarity-common: #3ee66f;
