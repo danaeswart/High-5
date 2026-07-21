@@ -6,8 +6,9 @@ export { CLEARANCE_TARGET };
 const STORAGE_KEY = "high5-game-roster-v1";
 
 function emptyCows() {
-  return { common: 0, uncommon: 0, rare: 0, legendary: 0 };
+  return { common: 4, uncommon: 2, rare: 0, legendary: 0 };
 }
+
 
 function buildDefaultRecord() {
   return { tier: 1, cows: emptyCows() };

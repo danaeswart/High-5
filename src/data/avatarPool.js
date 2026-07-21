@@ -29,8 +29,9 @@ function findAvatarImage(id) {
 const PREMADE_AVATARS = [
   { id: "laudette", name: "Laudette", role: "The Broker" },
   { id: "tsungai", name: "Tsungai", role: "The Mechanic" },
-  { id: "zara", name: "Zara", role: "The Smuggler" },
-  { id: "kimberly", name: "Kimberly", role: "The Scientist" },
+  { id: "anzel", name: "Anzel", role: "The Smuggler" },
+  { id: "william", name: "William", role: "The Scientist" },
+    { id: "welmarie", name: "Welmarie", role: "The Killer" },
 ];
 
 export const avatarPool = PREMADE_AVATARS.map((avatar) => ({

@@ -34,12 +34,17 @@ function conversionKey(giveRarity, receiveRarity) {
 function TradeRequestModal({ players, initialPlayerId, herdPool, onConfirm, onClose }) {
   const [playerId, setPlayerId] = useState(initialPlayerId || players[0]?.id || "");
   const [selectedKey, setSelectedKey] = useState(conversionKey(TRADE_CONVERSIONS[0].giveRarity, TRADE_CONVERSIONS[0].receiveRarity));
+  const [isReversed, setIsReversed] = useState(false); // ADD THIS
 
   const player = players.find((entry) => entry.id === playerId) ?? null;
   const conversion =
-    TRADE_CONVERSIONS.find((entry) => conversionKey(entry.giveRarity, entry.receiveRarity) === selectedKey) ??
-    TRADE_CONVERSIONS[0];
-  const { giveRarity, receiveRarity, giveAmount, receiveAmount } = conversion;
+  TRADE_CONVERSIONS.find((entry) => conversionKey(entry.giveRarity, entry.receiveRarity) === selectedKey) ??
+  TRADE_CONVERSIONS[0];
+
+const giveRarity = isReversed ? conversion.receiveRarity : conversion.giveRarity;
+const receiveRarity = isReversed ? conversion.giveRarity : conversion.receiveRarity;
+const giveAmount = isReversed ? conversion.receiveAmount : conversion.giveAmount;
+const receiveAmount = isReversed ? conversion.giveAmount : conversion.receiveAmount;
 
   const playerOptions = players.map((entry) => ({ value: entry.id, label: entry.name }));
   const convertOptions = TRADE_CONVERSIONS.map((entry) => ({
@@ -65,6 +70,11 @@ function TradeRequestModal({ players, initialPlayerId, herdPool, onConfirm, onCl
     if (!canTrade) return;
     onConfirm(playerId, giveRarity, giveAmount, receiveRarity, receiveAmount);
   };
+
+  const handleSelectConversion = (key) => {
+  setSelectedKey(key);
+  setIsReversed(false);
+};
 
   return (
     <div className="trade-request-modal__overlay" onClick={onClose}>
@@ -98,19 +108,30 @@ function TradeRequestModal({ players, initialPlayerId, herdPool, onConfirm, onCl
           </ul>
         </section>
 
-        <SelectField options={convertOptions} value={selectedKey} onChange={setSelectedKey} ariaLabel="Convert" />
+      <SelectField options={convertOptions} value={selectedKey} onChange={handleSelectConversion} ariaLabel="Convert" />
 
         <div className="trade-request-modal__row trade-request-modal__row--summary">
           <span className="trade-request-modal__tag" style={{ color: `var(--color-rarity-${giveRarity})` }}>
             {giveAmount} {shortLabel(giveRarity)} Cow
           </span>
           <span className="trade-request-modal__arrow" aria-hidden="true">
-            ⇄
-          </span>
+  ⇄
+          </span> 
+          
           <span className="trade-request-modal__tag" style={{ color: `var(--color-rarity-${receiveRarity})` }}>
             {receiveAmount} {shortLabel(receiveRarity)} Cow
           </span>
+         
         </div>
+
+         <button
+  type="button"
+  className="trade-request-modal__swap"
+  onClick={() => setIsReversed((prev) => !prev)}
+  aria-label="Swap trade direction"
+>
+  ⇄   swop
+</button>
 
         <p className="trade-request-modal__hint">
           {validationMessage ?? "This trade follows the standard bank exchange rate."}
