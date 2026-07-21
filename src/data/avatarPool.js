@@ -43,9 +43,9 @@ export const avatarPool = PREMADE_AVATARS.map((avatar) => ({
 export const NUM_PLAYER_SLOTS = avatarPool.length;
 
 export const cowRarities = [
-  { rarity: "common", label: "Green (Common)", poolTotal: 46 },
-  { rarity: "uncommon", label: "Blue (Uncommon)", poolTotal: 25 },
-  { rarity: "rare", label: "Purple (Rare)", poolTotal: 14 },
+  { rarity: "common", label: "Yellow (Common)", poolTotal: 46 },
+  { rarity: "uncommon", label: "Orange (Uncommon)", poolTotal: 25 },
+  { rarity: "rare", label: "Blue (Rare)", poolTotal: 14 },
   { rarity: "legendary", label: "Gold (Legendary)", poolTotal: 6 },
 ];
 
@@ -54,3 +54,35 @@ export const TIERS = [1, 2, 3];
 // Total cows a player needs to collect to be considered "ready to escape".
 // Shown as the Clearance Status target in the player profile modal.
 export const CLEARANCE_TARGET = 10;
+
+// Trade Request / Bank rate rules: cows can be traded "up" to ANY higher
+// rarity tier (not just the next one) by handing back a fixed number of
+// the lower tier per cow received, drawn from the available herd pool.
+// The rate for skipping tiers compounds: TRADE_EXCHANGE_RATE raised to
+// the number of tiers being skipped (e.g. common -> uncommon is 3:1,
+// common -> rare skips one tier so it's 3^2 = 9:1, common -> legendary
+// skips two tiers so it's 3^3 = 27:1).
+export const TRADE_CHAIN = ["common", "uncommon", "rare", "legendary"];
+export const TRADE_EXCHANGE_RATE = 3;
+
+// The full "Bank rate" table — every valid give/receive rarity pair with
+// its computed exchange rate. Generated from TRADE_CHAIN/TRADE_EXCHANGE_RATE
+// so the Trade Request modal's Convert dropdown and rate table always stay
+// in sync automatically if those constants ever change.
+export const TRADE_CONVERSIONS = TRADE_CHAIN.flatMap((giveRarity, giveIndex) =>
+  TRADE_CHAIN.slice(giveIndex + 1).map((receiveRarity, offset) => ({
+    giveRarity,
+    receiveRarity,
+    giveAmount: TRADE_EXCHANGE_RATE ** (offset + 1),
+    receiveAmount: 1,
+  }))
+);
+
+// Relative worth of each cow colour, used to rank players on the
+// Leaderboard page (combined with their tier). Yellow (common) is the
+// least valuable, Gold (legendary) is the most valuable, matching
+// TRADE_CHAIN's low-to-high ordering.
+export const RARITY_VALUES = TRADE_CHAIN.reduce((values, rarity, index) => {
+  values[rarity] = index + 1;
+  return values;
+}, {});

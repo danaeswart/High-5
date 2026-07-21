@@ -3,8 +3,8 @@
 A React + Vite dashboard for a Game Master (GM) to run a live tabletop-style
 game. Players are represented by pre-made "abduction subject" avatars
 (Laudette, Tsungai, Zara, Kimberly). During a session the GM seats avatars
-into player slots, then tracks how many cows of each colour (Green/Common,
-Blue/Uncommon, Purple/Rare, Gold/Legendary) each player has collected and
+into player slots, then tracks how many cows of each colour (Yellow/Common,
+Orange/Uncommon, Blue/Rare, Gold/Legendary) each player has collected and
 what Tier (1–3) they're on. Everything the GM does is saved to the
 browser's `localStorage` — there is no backend/server/database.
 

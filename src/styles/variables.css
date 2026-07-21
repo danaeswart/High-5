@@ -24,9 +24,10 @@
   --color-accent-red-hover: #ff6167;
 
   /* ---- Rarity colors ---- */
-  --color-rarity-common: #3ee66f;
-  --color-rarity-uncommon: #4d9bf5;
-  --color-rarity-rare: #a463f2;
+  /* common=Yellow, uncommon=Orange, rare=Blue, legendary=Gold (unchanged) */
+  --color-rarity-common: #f5d130;
+  --color-rarity-uncommon: #f2711c;
+  --color-rarity-rare: #4d9bf5;
   --color-rarity-legendary: #f2c94c;
 
   /* ---- Text ---- */

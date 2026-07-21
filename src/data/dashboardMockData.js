@@ -78,19 +78,6 @@ export const systemLogEntries = [
   },
 ];
 
-export const departureTimer = {
-  timeRemainingLabel: "30:00",
-  percentageRemaining: 92,
-  isRunning: false,
-};
-
 export const towerRumble = {
   isAutoOn: true,
 };
-
-export const herdPool = [
-  { rarity: "common", label: "Green (Common)", count: 46 },
-  { rarity: "uncommon", label: "Blue (Uncommon)", count: 25 },
-  { rarity: "rare", label: "Purple (Rare)", count: 14 },
-  { rarity: "legendary", label: "Gold (Legendary)", count: 6 },
-];

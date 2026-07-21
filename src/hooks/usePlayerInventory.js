@@ -37,7 +37,7 @@ function loadState() {
  * usePlayerInventory
  *
  * Local "database" for the game's roster and each seated player's cow
- * inventory (green/blue/purple/gold counts) and current tier (1-3). The
+ * inventory (yellow/orange/blue/gold counts) and current tier (1-3). The
  * dashboard has a fixed number of player slots (one per premade avatar);
  * a slot is either empty (no avatar assigned yet) or filled by one of the
  * avatars in `avatarPool`. Reads/writes a single JSON blob to
@@ -101,6 +101,36 @@ export function usePlayerInventory() {
     });
   }, []);
 
+  // Wipes every seated player and their inventory, returning the roster to
+  // its empty starting state. Used by the "Restart Game" button on the
+  // Leaderboard page once the GM confirms they want to start a new game.
+  const resetRoster = useCallback(() => {
+    setState(createDefaultState());
+  }, []);
+
+  // Trade Request: hand back `giveAmount` cows of `giveRarity` in exchange
+  // for `receiveAmount` cows of `receiveRarity` (drawn from the herd
+  // pool). Both sides of the trade are applied atomically so the player's
+  // cows (and therefore the derived available herd pool) never briefly
+  // show an inconsistent total.
+  const tradeCows = useCallback((avatarId, giveRarity, giveAmount, receiveRarity, receiveAmount) => {
+    setState((prev) => {
+      const current = prev.records[avatarId] ?? buildDefaultRecord();
+      const nextGiveCount = Math.max(0, (current.cows[giveRarity] ?? 0) - giveAmount);
+      const nextReceiveCount = (current.cows[receiveRarity] ?? 0) + receiveAmount;
+      return {
+        ...prev,
+        records: {
+          ...prev.records,
+          [avatarId]: {
+            ...current,
+            cows: { ...current.cows, [giveRarity]: nextGiveCount, [receiveRarity]: nextReceiveCount },
+          },
+        },
+      };
+    });
+  }, []);
+
   const slots = useMemo(
     () =>
       state.slots.map((avatarId, index) => {
@@ -140,5 +170,7 @@ export function usePlayerInventory() {
     removePlayerFromSlot,
     adjustCowCount,
     setPlayerTier,
+    tradeCows,
+    resetRoster,
   };
 }

@@ -9,3 +9,4 @@ export { default as CircularProgress } from "./CircularProgress";
 export { default as StatItem } from "./StatItem";
 export { default as SelectField } from "./SelectField";
 export { default as Panel } from "./Panel";
+export { default as ConfirmModal } from "./ConfirmModal";

@@ -4,9 +4,9 @@ import RarityIcon from "../RarityIcon";
 import { CLEARANCE_TARGET } from "../../../hooks/usePlayerInventory";
 
 const COW_TYPES = [
-  { rarity: "common", label: "Green" },
-  { rarity: "uncommon", label: "Blue" },
-  { rarity: "rare", label: "Purple" },
+  { rarity: "common", label: "Yellow" },
+  { rarity: "uncommon", label: "Orange" },
+  { rarity: "rare", label: "Blue" },
   { rarity: "legendary", label: "Gold" },
 ];
 

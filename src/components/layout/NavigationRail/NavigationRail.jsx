@@ -1,6 +1,6 @@
 import "./NavigationRail.css";
 import NavItem from "./NavItem.jsx";
-import { HomeIcon, UserIcon, BookIcon, SettingsIcon } from "../../../assets/icons";
+import { HomeIcon, UserIcon, BookIcon, SettingsIcon, TrophyIcon } from "../../../assets/icons";
 
 /**
  * NavigationRail
@@ -17,6 +17,7 @@ function NavigationRail({ activeSection = "dashboard", onNavigate = () => {} }) 
     { key: "dashboard", label: "Dashboard", icon: <HomeIcon /> },
     { key: "subjects", label: "Subjects", icon: <UserIcon /> },
     { key: "rulebook", label: "Rulebook", icon: <BookIcon /> },
+    { key: "leaderboard", label: "Leaderboard", icon: <TrophyIcon /> },
   ];
 
   return (

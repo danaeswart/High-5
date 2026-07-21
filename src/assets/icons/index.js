@@ -13,3 +13,4 @@ export { default as BookIcon } from "./BookIcon.jsx";
 export { default as SettingsIcon } from "./SettingsIcon.jsx";
 export { default as CowIcon } from "./CowIcon.jsx";
 export { default as ChevronDownIcon } from "./ChevronDownIcon.jsx";
+export { default as TrophyIcon } from "./TrophyIcon.jsx";

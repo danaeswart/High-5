@@ -10,8 +10,3 @@
   color: var(--color-text-muted);
   margin-top: calc(var(--space-md) * -1 + var(--space-xs));
 }
-
-.interrogation-panel__secondary-actions {
-  display: flex;
-  gap: var(--space-sm);
-}
