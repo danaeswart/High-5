@@ -4,25 +4,18 @@ import { BoltIcon } from "../../../assets/icons";
 
 /**
  * TowerRumblePanel
- * Control card that lets the GM manually trigger a "Tower Rumble" event,
- * with an indicator showing whether it currently runs automatically.
+ * Control card that lets the GM manually trigger the Rumble Screen.
+ * Rumbles only ever happen when this button is pressed — there is no
+ * automatic trigger.
  *
  * @param {object} props
- * @param {boolean} [props.isAutoOn=true] - Whether Tower Rumble triggers automatically.
- * @param {() => void} [props.onForceRumble] - Called when "Force Rumble" is clicked.
+ * @param {() => void} [props.onForceRumble] - Called when "Rumble" is clicked.
  */
-function TowerRumblePanel({ isAutoOn = true, onForceRumble = () => {} }) {
+function TowerRumblePanel({ onForceRumble = () => {} }) {
   return (
-    <Panel
-      title="Tower Rumble"
-      headerAction={
-        <span className={`tower-rumble-panel__auto-status ${isAutoOn ? "is-on" : ""}`}>
-          {isAutoOn ? "Auto On" : "Auto Off"}
-        </span>
-      }
-    >
+    <Panel title="Tower Rumble">
       <Button variant="solid-orange" size="lg" icon={<BoltIcon />} fullWidth onClick={onForceRumble}>
-        Force Rumble
+        Rumble
       </Button>
     </Panel>
   );

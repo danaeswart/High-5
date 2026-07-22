@@ -19,3 +19,4 @@ export { default as InterrogationPanel } from "./InterrogationPanel";
 export { default as HerdPoolRow } from "./HerdPoolRow";
 export { default as HerdPoolPanel } from "./HerdPoolPanel";
 export { default as PlayerProfileModal } from "./PlayerProfileModal";
+export { default as RumbleAlertCard } from "./RumbleAlertCard";

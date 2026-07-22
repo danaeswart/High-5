@@ -16,7 +16,7 @@ import {
   missionStatus,
   systemLogEntries,
   departureTimer,
-  towerRumble,
+  // towerRumble,
   herdPool,
 } from "../../data/dashboardMockData";
 import { usePlayerInventory } from "../../hooks/usePlayerInventory";
@@ -32,7 +32,7 @@ import { usePlayerInventory } from "../../hooks/usePlayerInventory";
  * a premade avatar, and clicking a filled slot opens PlayerProfileModal
  * so the GM can adjust that player's cows/tier.
  */
-function DashboardPage() {
+function DashboardPage({ onForceRumble = () => {} }) {
   const {
     slots,
     players,
@@ -97,10 +97,7 @@ function DashboardPage() {
         onReset={() => setIsTimerRunning(false)}
       />
 
-      <TowerRumblePanel
-        isAutoOn={towerRumble.isAutoOn}
-        onForceRumble={() => console.log("Force Rumble triggered")}
-      />
+      <TowerRumblePanel onForceRumble={onForceRumble} />
 
       <InterrogationPanel
         subjectOptions={subjectOptions}
