@@ -52,6 +52,8 @@ function App() {
       slots={inventory.slots}
       players={inventory.players}
       availableAvatars={inventory.availableAvatars}
+      logEntries={inventory.logEntries}
+      addLogEntry={inventory.addLogEntry}
       assignAvatarToSlot={inventory.assignAvatarToSlot}
       removePlayerFromSlot={inventory.removePlayerFromSlot}
       adjustCowCount={inventory.adjustCowCount}

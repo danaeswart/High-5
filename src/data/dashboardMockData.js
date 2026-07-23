@@ -16,6 +16,10 @@ export const missionStatus = {
   avgClearanceLabel: "10.0 TKN",
 };
 
+export const towerRumble = {
+  isAutoOn: true,
+};
+
 export const subjects = [
   {
     id: "laudette",
@@ -59,33 +63,3 @@ export const subjects = [
   },
 ];
 
-export const systemLogEntries = [
-  {
-    id: "log-1",
-    message: "TSUNGAI drew Disadvantage card: Engine Trouble — skip next turn!",
-    timestamp: "10:52:59",
-    variant: "alert",
-  },
-  {
-    id: "log-2",
-    message: "LAUDETTE collected a Rare Cow from Tier 2 space.",
-    timestamp: "10:52:59",
-    variant: "reward",
-  },
-  {
-    id: "log-3",
-    message: "ZARA PASSED interrogation! Bonus Clearance earned.",
-    timestamp: "10:52:59",
-    variant: "success",
-  },
-  {
-    id: "log-4",
-    message: "LAUDETTE climbed to Tier 3! Paid toll of 2 cows.",
-    timestamp: "10:52:59",
-    variant: "progress",
-  },
-];
-
-export const towerRumble = {
-  isAutoOn: true,
-};

@@ -14,7 +14,7 @@ import {
   TradeRequestModal,
 } from "../../components/dashboard";
 import { ConfirmModal } from "../../components/common";
-import { missionStatus, systemLogEntries, towerRumble } from "../../data/dashboardMockData";
+import { missionStatus, towerRumble } from "../../data/dashboardMockData";
 import { cowRarities } from "../../data/avatarPool";
 
 /**
@@ -59,6 +59,8 @@ function DashboardPage({
   assignAvatarToSlot,
   removePlayerFromSlot,
   adjustCowCount,
+    logEntries,
+  addLogEntry,
   setPlayerTier,
   tradeCows,
   timeRemainingLabel,
@@ -129,7 +131,7 @@ function DashboardPage({
         onAddPlayer={setAddPlayerSlotNumber}
       />
 
-      <SystemLogPanel entries={systemLogEntries} />
+      <SystemLogPanel entries={logEntries} />
     </>
   );
 
@@ -144,17 +146,20 @@ function DashboardPage({
       />
 
       <TowerRumblePanel
-        isAutoOn={towerRumble.isAutoOn}
-        onForceRumble={() => console.log("Force Rumble triggered")}
-      />
+  isAutoOn={towerRumble.isAutoOn}
+  onForceRumble={() => addLogEntry("Tower Rumble triggered.", "alert")}
+/>
 
       <InterrogationPanel
-        subjectOptions={subjectOptions}
-        selectedSubjectId={selectedSubjectId}
-        onSelectSubject={setSelectedSubjectId}
-        onInterrogate={() => console.log(`Interrogate subject: ${selectedSubjectId}`)}
-        onOpenTrade={() => setIsTradeModalOpen(true)}
-      />
+  subjectOptions={subjectOptions}
+  selectedSubjectId={selectedSubjectId}
+  onSelectSubject={setSelectedSubjectId}
+  onInterrogate={() => {
+    const subjectName = players.find((player) => player.id === selectedSubjectId)?.name ?? "Unknown subject";
+    addLogEntry(`${subjectName} was interrogated.`, "success");
+  }}
+  onOpenTrade={() => setIsTradeModalOpen(true)}
+/>
 
       <HerdPoolPanel herdPool={herdPool} />
     </>
