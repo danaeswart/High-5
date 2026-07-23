@@ -1,21 +1,12 @@
 import { useState } from "react";
 import DashboardPage from "./pages/DashboardPage";
 import LeaderboardPage from "./pages/LeaderboardPage";
+import RumbleScreenPage from "./pages/RumbleScreenPage"; // ADD THIS
 import { usePlayerInventory } from "./hooks/usePlayerInventory";
 import { useDepartureTimer } from "./hooks/useDepartureTimer";
 
-const NAVIGABLE_PAGES = new Set(["dashboard", "leaderboard"]);
+const NAVIGABLE_PAGES = new Set(["dashboard", "leaderboard", "rumble"]); // ADD "rumble"
 
-/**
- * App
- * Owns the two hooks that back the whole game — `usePlayerInventory`
- * (roster/cows/tiers) and `useDepartureTimer` (the departure countdown)
- * — so both DashboardPage and LeaderboardPage always read/write the same
- * live state, and the leaderboard rankings stay accurate no matter which
- * screen the GM is on. There's no router: `currentPage` is simple local
- * state, switched either via the nav rail or automatically when the GM
- * confirms stopping the game (which jumps to the Leaderboard).
- */
 function App() {
   const [currentPage, setCurrentPage] = useState("dashboard");
   const inventory = usePlayerInventory();
@@ -45,6 +36,11 @@ function App() {
         onNavigate={handleNavigate}
       />
     );
+  }
+
+  // ADD THIS BLOCK
+  if (currentPage === "rumble") {
+    return <RumbleScreenPage onBackToDashboard={() => setCurrentPage("dashboard")} />;
   }
 
   return (

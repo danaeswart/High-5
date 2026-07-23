@@ -147,7 +147,10 @@ function DashboardPage({
 
       <TowerRumblePanel
   isAutoOn={towerRumble.isAutoOn}
-  onForceRumble={() => addLogEntry("Tower Rumble triggered.", "alert")}
+  onForceRumble={() => {
+    addLogEntry("Tower Rumble triggered.", "alert");
+    onNavigate("rumble");
+  }}
 />
 
       <InterrogationPanel
