@@ -49,3 +49,13 @@ export const rumbleAlerts = [
     accent: "orange",
   },
 ];
+
+
+export function pickRandomAlert(excludeId) {
+  if (rumbleAlerts.length === 1) return rumbleAlerts[0];
+  let next = rumbleAlerts[Math.floor(Math.random() * rumbleAlerts.length)];
+  while (next.id === excludeId) {
+    next = rumbleAlerts[Math.floor(Math.random() * rumbleAlerts.length)];
+  }
+  return next;
+}

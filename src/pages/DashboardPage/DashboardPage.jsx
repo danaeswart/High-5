@@ -8,6 +8,7 @@ import {
   DepartureTimerPanel,
   TowerRumblePanel,
   InterrogationPanel,
+   
   HerdPoolPanel,
   PlayerProfileModal,
   AddPlayerModal,
@@ -15,7 +16,8 @@ import {
 } from "../../components/dashboard";
 import { ConfirmModal } from "../../components/common";
 import { missionStatus, towerRumble } from "../../data/dashboardMockData";
-import { cowRarities } from "../../data/avatarPool";
+import missionAlienImage from "../../assets/images/mission-alien.png";
+import { cowRarities, RARITY_VALUES } from "../../data/avatarPool";
 
 /**
  * DashboardPage
@@ -61,6 +63,7 @@ function DashboardPage({
   adjustCowCount,
     logEntries,
   addLogEntry,
+   onTriggerRumble, 
   setPlayerTier,
   tradeCows,
   timeRemainingLabel,
@@ -91,6 +94,21 @@ function DashboardPage({
     [players]
   );
 
+  const leadingPlayer = useMemo(() => {
+  if (players.length === 0) return null;
+
+  const weightedValue = (player) =>
+    Object.entries(player.rarityCounts).reduce(
+      (sum, [rarity, count]) => sum + count * (RARITY_VALUES[rarity] ?? 0),
+      0
+    );
+
+  return players.reduce((leader, player) => {
+    if (player.tier !== leader.tier) return player.tier > leader.tier ? player : leader;
+    return weightedValue(player) > weightedValue(leader) ? player : leader;
+  });
+}, [players]);
+
   const activeProfilePlayer = players.find((player) => player.id === activeProfileId) ?? null;
 
   const handleEndGame = (avatarId) => {
@@ -117,13 +135,14 @@ function DashboardPage({
   const mainContent = (
     <>
       <MissionStatusPanel
-        statusLabel={missionStatus.statusLabel}
-        phaseLabel={missionStatus.phaseLabel}
-        phaseDescription={missionStatus.phaseDescription}
-        leadingSubjectName={missionStatus.leadingSubjectName}
-        activeHerdCount={missionStatus.activeHerdCount}
-        avgClearanceLabel={missionStatus.avgClearanceLabel}
-      />
+  statusLabel={missionStatus.statusLabel}
+  phaseLabel={missionStatus.phaseLabel}
+  phaseDescription={missionStatus.phaseDescription}
+  leadingSubjectName={leadingPlayer?.name ?? "—"}
+  activeHerdCount={missionStatus.activeHerdCount}
+  avgClearanceLabel={missionStatus.avgClearanceLabel}
+  alienImageSrc={missionAlienImage}
+/>
 
       <LiveSubjectsPanel
         slots={slots}
@@ -147,10 +166,7 @@ function DashboardPage({
 
       <TowerRumblePanel
   isAutoOn={towerRumble.isAutoOn}
-  onForceRumble={() => {
-    addLogEntry("Tower Rumble triggered.", "alert");
-    onNavigate("rumble");
-  }}
+  onForceRumble={onTriggerRumble}
 />
 
       <InterrogationPanel

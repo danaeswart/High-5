@@ -1,19 +1,41 @@
 import { useState } from "react";
 import DashboardPage from "./pages/DashboardPage";
 import LeaderboardPage from "./pages/LeaderboardPage";
-import RumbleScreenPage from "./pages/RumbleScreenPage"; // ADD THIS
+import RumbleScreenPage from "./pages/RumbleScreenPage";
 import { usePlayerInventory } from "./hooks/usePlayerInventory";
 import { useDepartureTimer } from "./hooks/useDepartureTimer";
+import { pickRandomAlert } from "./data/rumbleAlerts";
 
-const NAVIGABLE_PAGES = new Set(["dashboard", "leaderboard", "rumble"]); // ADD "rumble"
+const NAVIGABLE_PAGES = new Set(["dashboard", "leaderboard", "rumble"]);
 
 function App() {
   const [currentPage, setCurrentPage] = useState("dashboard");
+  const [activeRumbleAlert, setActiveRumbleAlert] = useState(null); // ADD THIS
   const inventory = usePlayerInventory();
   const timer = useDepartureTimer();
 
   const handleNavigate = (page) => {
     if (NAVIGABLE_PAGES.has(page)) setCurrentPage(page);
+  };
+
+  // ADD THIS — picks the alert once, logs it, then navigates
+  const handleTriggerRumble = () => {
+    const alert = pickRandomAlert();
+    setActiveRumbleAlert(alert);
+    inventory.addLogEntry(
+      `Tower Rumble: ${alert.headline}${alert.detail ? ` — ${alert.detail}` : ""}`,
+      "alert"
+    );
+    setCurrentPage("rumble");
+  };
+
+  // ADD THIS — used when the GM rolls a new alert from within the rumble screen
+  const handleRerollRumble = (alert) => {
+    setActiveRumbleAlert(alert);
+    inventory.addLogEntry(
+      `Tower Rumble: ${alert.headline}${alert.detail ? ` — ${alert.detail}` : ""}`,
+      "alert"
+    );
   };
 
   const handleStopGame = () => {
@@ -38,9 +60,14 @@ function App() {
     );
   }
 
-  // ADD THIS BLOCK
   if (currentPage === "rumble") {
-    return <RumbleScreenPage onBackToDashboard={() => setCurrentPage("dashboard")} />;
+    return (
+      <RumbleScreenPage
+        alert={activeRumbleAlert}
+        onRollNewAlert={handleRerollRumble}
+        onBackToDashboard={() => setCurrentPage("dashboard")}
+      />
+    );
   }
 
   return (
@@ -59,6 +86,7 @@ function App() {
       percentageRemaining={timer.percentageRemaining}
       isTimerRunning={timer.isRunning}
       onToggleTimer={timer.toggleRunning}
+      onTriggerRumble={handleTriggerRumble}
       onStopGame={handleStopGame}
       activeSection={currentPage}
       onNavigate={handleNavigate}

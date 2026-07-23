@@ -3,25 +3,15 @@ import "./RumbleScreenPage.css";
 import { RumbleAlertCard, AlienAvatar } from "../../components/dashboard";
 import { Button } from "../../components/common";
 import { ArrowLeftIcon, RefreshIcon } from "../../assets/icons";
-import { rumbleAlerts } from "../../data/rumbleAlerts";
+import { pickRandomAlert } from "../../data/rumbleAlerts";
 import { rumbleAvatars } from "../../data/rumbleAvatars";
 
 function pickRandom(pool, current) {
   if (pool.length === 0) return undefined;
   if (pool.length === 1) return pool[0];
   let next = pool[Math.floor(Math.random() * pool.length)];
-  // don't repeat the exact same pick twice in a row
   while (next === current) {
     next = pool[Math.floor(Math.random() * pool.length)];
-  }
-  return next;
-}
-
-function pickRandomAlert(excludeId) {
-  if (rumbleAlerts.length === 1) return rumbleAlerts[0];
-  let next = rumbleAlerts[Math.floor(Math.random() * rumbleAlerts.length)];
-  while (next.id === excludeId) {
-    next = rumbleAlerts[Math.floor(Math.random() * rumbleAlerts.length)];
   }
   return next;
 }
@@ -29,26 +19,25 @@ function pickRandomAlert(excludeId) {
 /**
  * RumbleScreenPage
  * Full-screen event display shown to the room when the GM triggers a
- * rumble. Picks one alert at random from `data/rumbleAlerts.js`, and
- * independently one alien avatar image at random from
- * `data/rumbleAvatars.js` (auto-populated from
- * src/assets/images/rumble-aliens/), each time the screen is shown or the
- * GM rolls a new alert. The avatar is rendered here, anchored to the
- * bottom-right of the whole screen (not inside the card), so it can bleed
- * off the viewport edge. The card's own header close (X) and the
- * explicit "Back to Dashboard" button both return to the dashboard.
+ * rumble. The alert itself is chosen by the parent (App) so the same
+ * alert can be logged to the dashboard's System Log — this component
+ * just displays whatever `alert` it's given, and reports back up via
+ * `onRollNewAlert` when the GM rolls a fresh one so that gets logged too.
  *
  * @param {object} props
+ * @param {{ id: string, eyebrow?: string, headline: string, body: string, detail?: string, accent?: string }} props.alert - The alert to display.
+ * @param {(alert: object) => void} props.onRollNewAlert - Called with the newly rolled alert.
  * @param {() => void} props.onBackToDashboard - Called when the GM wants to return to the dashboard.
  */
-function RumbleScreenPage({ onBackToDashboard = () => {} }) {
-  const [alert, setAlert] = useState(() => pickRandomAlert());
+function RumbleScreenPage({ alert, onRollNewAlert = () => {}, onBackToDashboard = () => {} }) {
   const [avatarSrc, setAvatarSrc] = useState(() => pickRandom(rumbleAvatars));
 
   const rollNewAlert = useCallback(() => {
-    setAlert((prev) => pickRandomAlert(prev.id));
+    onRollNewAlert(pickRandomAlert(alert?.id));
     setAvatarSrc((prev) => pickRandom(rumbleAvatars, prev));
-  }, []);
+  }, [alert, onRollNewAlert]);
+
+  if (!alert) return null;
 
   return (
     <div className="rumble-screen-page">
@@ -60,13 +49,13 @@ function RumbleScreenPage({ onBackToDashboard = () => {} }) {
 
       <div className="rumble-screen-page__stage">
         <RumbleAlertCard
-  eyebrow={alert.eyebrow}
-  headline={alert.headline}
-  body={alert.body}
-  detail={alert.detail}
-  accent={alert.accent}
-  onClose={onBackToDashboard}
-/>
+          eyebrow={alert.eyebrow}
+          headline={alert.headline}
+          body={alert.body}
+          detail={alert.detail}
+          accent={alert.accent}
+          onClose={onBackToDashboard}
+        />
       </div>
 
       <div className="rumble-screen-page__bottom-bar">

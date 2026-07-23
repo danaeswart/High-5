@@ -44,9 +44,9 @@ export const avatarPool = PREMADE_AVATARS.map((avatar) => ({
 export const NUM_PLAYER_SLOTS = avatarPool.length;
 
 export const cowRarities = [
-  { rarity: "common", label: "Yellow (Common)", poolTotal: 46 },
-  { rarity: "uncommon", label: "Orange (Uncommon)", poolTotal: 25 },
-  { rarity: "rare", label: "Blue (Rare)", poolTotal: 14 },
+  { rarity: "common", label: "Blue (Common)", poolTotal: 46 },
+  { rarity: "uncommon", label: "Red (Uncommon)", poolTotal: 25 },
+  { rarity: "rare", label: "Orange (Rare)", poolTotal: 14 },
   { rarity: "legendary", label: "Gold (Legendary)", poolTotal: 6 },
 ];
 

@@ -25,9 +25,9 @@
 
   /* ---- Rarity colors ---- */
   /* common=Yellow, uncommon=Orange, rare=Blue, legendary=Gold (unchanged) */
-  --color-rarity-common: #f5d130;
-  --color-rarity-uncommon: #f2711c;
-  --color-rarity-rare: #4d9bf5;
+  --color-rarity-common: #4e30f5;
+  --color-rarity-uncommon: #f21c1c;
+  --color-rarity-rare: #ff8c2e;
   --color-rarity-legendary: #f2c94c;
 
   /* ---- Text ---- */
