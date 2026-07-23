@@ -3,6 +3,7 @@ import DashboardPage from "./pages/DashboardPage";
 import LeaderboardPage from "./pages/LeaderboardPage";
 import { usePlayerInventory } from "./hooks/usePlayerInventory";
 import { useDepartureTimer } from "./hooks/useDepartureTimer";
+import RumbleScreenPage from './pages/RumbleScreenPage'
 
 const NAVIGABLE_PAGES = new Set(["dashboard", "leaderboard"]);
 
@@ -67,5 +68,15 @@ function App() {
     />
   );
 }
+
+// export default App;
+//   const [activeScreen, setActiveScreen] = useState('dashboard')
+
+//   if (activeScreen === 'rumble') {
+//     return <RumbleScreenPage onBackToDashboard={() => setActiveScreen('dashboard')} />
+//   }
+
+//   return <DashboardPage onForceRumble={() => setActiveScreen('rumble')} />
+// }
 
 export default App;

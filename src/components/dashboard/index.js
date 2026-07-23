@@ -21,3 +21,4 @@ export { default as HerdPoolPanel } from "./HerdPoolPanel";
 export { default as PlayerProfileModal } from "./PlayerProfileModal";
 export { default as TradeRequestModal } from "./TradeRequestModal";
 export { default as LeaderboardRow } from "./LeaderboardRow";
+export { default as RumbleAlertCard } from "./RumbleAlertCard";

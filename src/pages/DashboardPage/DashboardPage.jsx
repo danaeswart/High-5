@@ -16,6 +16,14 @@ import {
 import { ConfirmModal } from "../../components/common";
 import { missionStatus, systemLogEntries, towerRumble } from "../../data/dashboardMockData";
 import { cowRarities } from "../../data/avatarPool";
+import {
+  missionStatus,
+  systemLogEntries,
+  departureTimer,
+  // towerRumble,
+  herdPool,
+} from "../../data/dashboardMockData";
+import { usePlayerInventory } from "../../hooks/usePlayerInventory";
 
 /**
  * DashboardPage
@@ -69,6 +77,17 @@ function DashboardPage({
   activeSection,
   onNavigate,
 }) {
+function DashboardPage({ onForceRumble = () => {} }) {
+  const {
+    slots,
+    players,
+    availableAvatars,
+    assignAvatarToSlot,
+    removePlayerFromSlot,
+    adjustCowCount,
+    setPlayerTier,
+  } = usePlayerInventory();
+
   const [selectedSubjectId, setSelectedSubjectId] = useState(players[0]?.id ?? "");
   const [activeProfileId, setActiveProfileId] = useState(null);
   const [addPlayerSlotNumber, setAddPlayerSlotNumber] = useState(null);
@@ -143,10 +162,7 @@ function DashboardPage({
         onStopGame={() => setIsStopGameConfirmOpen(true)}
       />
 
-      <TowerRumblePanel
-        isAutoOn={towerRumble.isAutoOn}
-        onForceRumble={() => console.log("Force Rumble triggered")}
-      />
+      <TowerRumblePanel onForceRumble={onForceRumble} />
 
       <InterrogationPanel
         subjectOptions={subjectOptions}

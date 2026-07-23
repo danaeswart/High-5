@@ -1,0 +1,41 @@
+.rumble-screen-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+}
+
+/* Anchored to the bottom-right of the whole screen (not the card), so it
+   can bleed past the viewport edge the way a splash-screen mascot would. */
+.rumble-screen-page__avatar.alien-avatar {
+  position: absolute;
+  right: 0;
+  bottom: -6vh;
+  width: 38vw;
+  height: 92vh;
+  max-width: 640px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.rumble-screen-page__stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rumble-screen-page__bottom-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+}
