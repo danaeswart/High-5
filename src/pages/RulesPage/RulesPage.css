@@ -231,3 +231,35 @@
     padding: var(--space-lg);
   }
 }
+
+.rules-page__footer {
+  padding-top: var(--space-lg);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.rules-page__start-button {
+  padding: var(--space-md) var(--space-2xl);
+  border: 2px solid var(--color-accent-green);
+  border-radius: var(--radius-md);
+  background-color: rgba(76, 175, 80, 0.12);
+  color: var(--color-accent-green);
+  font-size: clamp(1.1rem, 1vw + 0.9rem, 1.4rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.rules-page__start-button:hover {
+  background-color: rgba(76, 175, 80, 0.22);
+  transform: scale(1.03);
+}
+
+.rules-page__start-button:active {
+  transform: scale(0.98);
+}

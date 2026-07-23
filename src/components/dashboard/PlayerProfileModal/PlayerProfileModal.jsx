@@ -1,7 +1,8 @@
+import { useState } from "react";
 import "./PlayerProfileModal.css";
-import { Button, ProgressBar } from "../../common";
+import { Button } from "../../common";
+import { ConfirmModal } from "../../common";
 import RarityIcon from "../RarityIcon";
-import { CLEARANCE_TARGET } from "../../../hooks/usePlayerInventory";
 
 const COW_TYPES = [
   { rarity: "common", label: "Yellow" },
@@ -12,26 +13,17 @@ const COW_TYPES = [
 
 const TIERS = [1, 2, 3];
 
-/**
- * PlayerProfileModal
- * Full player profile popup shown when the GM taps a subject card on the
- * dashboard. Lets the GM adjust each cow colour count (+/-) and change
- * the player's tier (1-3); every change is persisted immediately via the
- * `onAdjustCow`/`onChangeTier` callbacks (backed by usePlayerInventory's
- * localStorage-based storage).
- *
- * @param {object} props
- * @param {{ id: string, name: string, tier: number, rarityCounts: object }} props.player - Player to display.
- * @param {() => void} props.onClose - Called to dismiss the modal.
- * @param {(playerId: string, rarity: string, delta: number) => void} props.onAdjustCow - Called to add/remove one cow of a colour.
- * @param {(playerId: string, tier: number) => void} props.onChangeTier - Called when the tier dropdown changes.
- * @param {(playerId: string) => void} [props.onEndGame] - Called when "End Game" is clicked.
- */
 function PlayerProfileModal({ player, onClose, onAdjustCow, onChangeTier, onEndGame = () => {} }) {
+  const [isEndGameConfirmOpen, setIsEndGameConfirmOpen] = useState(false); // ADD THIS
+
   if (!player) return null;
 
   const totalCows = COW_TYPES.reduce((sum, { rarity }) => sum + (player.rarityCounts[rarity] ?? 0), 0);
-  const tokensNeeded = Math.max(0, CLEARANCE_TARGET - totalCows);
+
+  const handleConfirmEndGame = () => { // ADD THIS
+    setIsEndGameConfirmOpen(false);
+    onEndGame(player.id);
+  };
 
   return (
     <div className="player-profile-modal__overlay" onClick={onClose}>
@@ -45,7 +37,7 @@ function PlayerProfileModal({ player, onClose, onAdjustCow, onChangeTier, onEndG
         <header className="player-profile-modal__header">
           <h2 className="player-profile-modal__name">{player.name}</h2>
           <div className="player-profile-modal__header-actions">
-            <Button variant="solid-red" size="sm" onClick={() => onEndGame(player.id)}>
+            <Button variant="solid-red" size="sm" onClick={() => setIsEndGameConfirmOpen(true)}>
               End Game
             </Button>
             <button type="button" className="player-profile-modal__close" onClick={onClose} aria-label="Close profile">
@@ -56,15 +48,9 @@ function PlayerProfileModal({ player, onClose, onAdjustCow, onChangeTier, onEndG
 
         <section className="player-profile-modal__section">
           <div className="player-profile-modal__clearance-header">
-            <span className="text-label">Clearance Status</span>
-            <span className="player-profile-modal__tokens-needed">
-              {tokensNeeded} tokens needed to escape
-            </span>
+            <span className="text-label">Herd Count</span>
           </div>
-          <p className="player-profile-modal__clearance-value">
-            {totalCows} / {CLEARANCE_TARGET}
-          </p>
-          <ProgressBar value={totalCows} max={CLEARANCE_TARGET} label={`${player.name} clearance progress`} />
+          <p className="player-profile-modal__clearance-value">{totalCows}</p>
         </section>
 
         <section className="player-profile-modal__section">
@@ -116,6 +102,17 @@ function PlayerProfileModal({ player, onClose, onAdjustCow, onChangeTier, onEndG
           </div>
         </section>
       </div>
+
+      {isEndGameConfirmOpen && ( // ADD THIS BLOCK
+        <ConfirmModal
+          title="End Game for This Player?"
+          message={`This removes ${player.name} from the game and clears their inventory. This can't be undone.`}
+          confirmLabel="End Game"
+          confirmVariant="solid-red"
+          onConfirm={handleConfirmEndGame}
+          onCancel={() => setIsEndGameConfirmOpen(false)}
+        />
+      )}
     </div>
   );
 }

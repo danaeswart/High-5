@@ -40,7 +40,7 @@
 .player-profile-modal__header-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: var(--space-lg); /* was var(--space-sm) */
 }
 
 .player-profile-modal__close {

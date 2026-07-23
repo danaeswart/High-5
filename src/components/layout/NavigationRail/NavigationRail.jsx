@@ -1,7 +1,7 @@
 import "./NavigationRail.css";
 import NavItem from "./NavItem.jsx";
 import { HomeIcon, UserIcon, BookIcon, SettingsIcon, TrophyIcon } from "../../../assets/icons";
-
+import logo from "../../../assets/images/logo.jpeg";
 /**
  * NavigationRail
  * Thin vertical navigation strip anchored to the far left edge of the
@@ -23,7 +23,7 @@ function NavigationRail({ activeSection = "dashboard", onNavigate = () => {} }) 
   return (
     <nav className="navigation-rail" aria-label="Primary">
       <div className="navigation-rail__brand" aria-label="High-5 logo">
-        LOGO
+        <img src={logo} alt="High-5 logo" className="navigation-rail__logo" />
       </div>
 
       <div className="navigation-rail__items">

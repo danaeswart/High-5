@@ -192,6 +192,13 @@ function RulesPage({ onBack, activeSection, onNavigate }) {
 
       <footer className="rules-page__footer">
         <p>Good luck, and may the space odds be ever in your favor.</p>
+          <button
+    type="button"
+    className="rules-page__start-button"
+    onClick={() => onNavigate("dashboard")}
+  >
+    Start Game
+  </button>
       </footer>
     </div>
   );
