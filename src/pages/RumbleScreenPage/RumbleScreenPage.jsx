@@ -60,14 +60,13 @@ function RumbleScreenPage({ onBackToDashboard = () => {} }) {
 
       <div className="rumble-screen-page__stage">
         <RumbleAlertCard
-          eyebrow={alert.eyebrow}
-          headline={alert.headline}
-          body={alert.body}
-          accent={alert.accent}
-          buttonLabel={alert.buttonLabel}
-          onButtonClick={rollNewAlert}
-          onClose={onBackToDashboard}
-        />
+  eyebrow={alert.eyebrow}
+  headline={alert.headline}
+  body={alert.body}
+  detail={alert.detail}
+  accent={alert.accent}
+  onClose={onBackToDashboard}
+/>
       </div>
 
       <div className="rumble-screen-page__bottom-bar">
