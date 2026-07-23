@@ -1,61 +1,115 @@
 export const rumbleAlerts = [
   {
-    id: "tower-rumble",
-    headline: "TOWER RUMBLE",
-    body: "The mothership shudders. Every subject on board feels it.",
-    detail: "All players lose 1 cow of their choice.",
-    accent: "orange",
-  },
-  {
-    id: "time-warp",
-    headline: "TIME WARP",
-    body: "The clock just folded in on itself.",
-    detail: "Turn timer cut in half for this round.",
+    id: "supply-drop",
+    headline: "SUPPLY DROP",
+    body: "A cargo pod bursts open in your sector.",
+    detail: "All players collect 1 cow from the level they are currently on.",
     accent: "green",
   },
   {
-    id: "predator-sighted",
-    headline: "PREDATOR SIGHTED",
-    body: "Something is stalking the corridors.",
-    detail: "Return to a safe zone immediately.",
+    id: "wormhole-swap",
+    headline: "WORMHOLE SWAP",
+    body: "A wormhole scrambles everyone's cargo.",
+    detail: "Each player is forced to trade with one other player.",
+    accent: "red",
+  },
+ 
+  {
+    id: "gravity-flip",
+    headline: "GRAVITY FLIP",
+    body: "The ship suddenly turns upside down. Herds got a little mixed up.",
+    detail: "Pass your entire herd to the player on your left.",
+    accent: "red",
+  },
+
+
+  {
+    id: "space-pirates",
+    headline: "SPACE PIRATES",
+    body: "Raiders have boarded the ship.",
+    detail: "The player with the largest herd loses 2 cows of their choice.",
     accent: "red",
   },
   {
-    id: "herd-surge",
-    headline: "HERD SURGE",
-    body: "A fresh batch of cows has been released.",
-    detail: "The herd pool gains 5 common cows.",
+    id: "cosmic-charity",
+    headline: "COSMIC CHARITY",
+    body: "The Galactic Council demands fairness.",
+    detail: "The player with the smallest herd gains 2 cows from the the player with the most.",
+    accent: "orange",
+  },
+  {
+    id: "cow-stampede",
+    headline: "COW STAMPEDE",
+    body: "The herd has broken loose.",
+    detail: "Everyone passes 2 cows to the player on their right.",
+    accent: "orange",
+  },
+  {
+    id: "astroid-field",
+    headline: "ASTROID FIELD",
+    body: "The ship has been rattled by a meteor shower.",
+    detail: "Steal 1 cow from the player on your left (can't be gold ).",
+    accent: "orange",
+  },
+  // {
+  //   id: "quantum-boost",
+  //   headline: "QUANTUM BOOST",
+  //   body: "Your engines surge with alien energy.",
+  //   detail: "All players move up 1 level for free.",
+  //   accent: "green",
+  // },
+  {
+    id: "black-hole-tax",
+    headline: "BLACK HOLE TAX",
+    body: "The galaxy demands payment.",
+    detail: "Everyone returns their highest level cow to the herd pool.",
+    accent: "red",
+  },
+  {
+    id: "meteor-shower",
+    headline: "METEOR SHOWER",
+    body: "The cargo bays take a direct hit.",
+    detail: "Everyone sacrifice one cow.",
+    accent: "red",
+  },
+  {
+    id: "galactic-lottery",
+    headline: "GALACTIC LOTTERY",
+    body: "Today's lucky traders have been selected.",
+    detail: "Each player draws 2 cows.",
     accent: "green",
   },
   {
-    id: "toll-doubled",
-    headline: "TOLL DOUBLED",
-    body: "Climbing a tier costs double this round.",
-    detail: "All tier-up tolls are doubled until the next rumble.",
-    accent: "red",
-  },
-  {
-    id: "clearance-bonus",
-    headline: "CLEARANCE BONUS",
-    body: "Every subject still aboard gains bonus progress.",
-    detail: "All players advance their clearance by 1.",
+    id: "ufo-tax",
+    headline: "UFO TAX",
+    body: "YoU cAn'T pArK dA cAr ThErE. UFO parking ticket.",
+    detail: "Offer one cow to the table.",
     accent: "orange",
   },
   {
-    id: "alien-promotion",
-    headline: "ALIEN PROMOTION",
-    body: "THE ALIEN GAME MASTER IS IMPRESSED.",
-    detail: "All players advance 1 level.",
-    accent: "orange",
+    id: "hyperspace-glitch",
+    headline: "HYPERSPACE GLITCH",
+    body: "Reality skips a beat.",
+    detail: "All players move 2 spaces forward",
+    accent: "green",
+  },
+    {
+    id: "hyperspace-glitch2",
+    headline: "BLACK HOLE",
+    body: "Black hole bends space and time.",
+    detail: "All players move 4 spaces backward",
+    accent: "RED",
   },
 ];
 
-
 export function pickRandomAlert(excludeId) {
   if (rumbleAlerts.length === 1) return rumbleAlerts[0];
+
   let next = rumbleAlerts[Math.floor(Math.random() * rumbleAlerts.length)];
+
   while (next.id === excludeId) {
     next = rumbleAlerts[Math.floor(Math.random() * rumbleAlerts.length)];
   }
+
   return next;
 }

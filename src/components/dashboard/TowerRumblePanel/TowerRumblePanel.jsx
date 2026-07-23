@@ -14,12 +14,12 @@ import { BoltIcon } from "../../../assets/icons";
 function TowerRumblePanel({ isAutoOn = true, onForceRumble = () => {} }) {
   return (
     <Panel
-      title="Tower Rumble"
-      headerAction={
-        <span className={`tower-rumble-panel__auto-status ${isAutoOn ? "is-on" : ""}`}>
-          {isAutoOn ? "Auto On" : "Auto Off"}
-        </span>
-      }
+      // title="Tower Rumble"
+      // headerAction={
+      //   <span className={`tower-rumble-panel__auto-status ${isAutoOn ? "is-on" : ""}`}>
+      //     {isAutoOn ? "Auto On" : "Auto Off"}
+      //   </span>
+      // }
     >
       <Button variant="solid-orange" size="lg" icon={<BoltIcon />} fullWidth onClick={onForceRumble}>
         Force Rumble

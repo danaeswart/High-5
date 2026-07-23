@@ -5,9 +5,9 @@ import { ConfirmModal } from "../../common";
 import RarityIcon from "../RarityIcon";
 
 const COW_TYPES = [
-  { rarity: "common", label: "Yellow" },
-  { rarity: "uncommon", label: "Orange" },
-  { rarity: "rare", label: "Blue" },
+  { rarity: "common", label: "Blue" },
+  { rarity: "uncommon", label: "Red" },
+  { rarity: "rare", label: "Orange" },
   { rarity: "legendary", label: "Gold" },
 ];
 
