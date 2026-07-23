@@ -1,0 +1,233 @@
+.rules-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: var(--space-2xl) var(--space-lg) var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xl);
+  background-color: #16241a;
+  background-image:
+    radial-gradient(circle at 8% 22%, #0e1a12 0 30px, transparent 31px),
+    radial-gradient(circle at 34% 8%, #0e1a12 0 22px, transparent 23px),
+    radial-gradient(circle at 58% 34%, #0e1a12 0 34px, transparent 35px),
+    radial-gradient(circle at 82% 12%, #0e1a12 0 24px, transparent 25px),
+    radial-gradient(circle at 92% 60%, #0e1a12 0 28px, transparent 29px),
+    radial-gradient(circle at 20% 68%, #0e1a12 0 20px, transparent 21px),
+    radial-gradient(circle at 48% 82%, #0e1a12 0 26px, transparent 27px),
+    radial-gradient(circle at 74% 88%, #0e1a12 0 22px, transparent 23px);
+  background-repeat: repeat;
+  background-size: 260px 260px;
+  color: var(--color-text-secondary);
+}
+
+.rules-page__back {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md, 1rem);
+  cursor: pointer;
+  padding: var(--space-xs) 0;
+}
+
+.rules-page__back:hover {
+  color: var(--color-text-primary);
+}
+
+.rules-page__eyebrow {
+  color: var(--color-accent-orange);
+  letter-spacing: 0.08em;
+  font-size: clamp(0.85rem, 0.5vw + 0.75rem, 1rem);
+}
+
+/* ---- Hero ---- */
+.rules-page__hero {
+  width: min(1000px, 96vw); /* was 760px */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-2xl) var(--space-2xl);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background-color: rgba(8, 12, 8, 0.75);
+  box-shadow: var(--shadow-panel);
+  text-align: center;
+  align-items: center;
+}
+
+.rules-page__title {
+  margin: 0 0 var(--space-sm);
+  font-size: clamp(2.25rem, 3.5vw + 1rem, 3.5rem); /* was clamp(1.75rem, ..., 2.5rem) */
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-accent-orange);
+  text-shadow: 0 0 20px color-mix(in srgb, var(--color-accent-orange) 35%, transparent);
+}
+
+.rules-page__hero p {
+  margin: 0;
+  font-size: clamp(1.05rem, 1vw + 0.85rem, 1.35rem); /* was var(--font-size-sm) */
+  max-width: 68ch;
+  line-height: 1.5;
+}
+
+.rules-page__emphasis {
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: clamp(1.1rem, 1vw + 0.9rem, 1.4rem);
+}
+
+/* ---- Game Master ---- */
+.rules-page__gm {
+  width: min(1000px, 96vw); /* was 760px */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-xl) var(--space-2xl);
+  border: 2px solid var(--color-accent-green);
+  border-radius: var(--radius-lg);
+  background-color: rgba(8, 12, 8, 0.75);
+  box-shadow: inset 0 0 40px -18px var(--color-accent-green);
+}
+
+.rules-page__gm-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2vw + 1rem, 2rem); /* was var(--font-size-lg) */
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-accent-green);
+}
+
+.rules-page__gm p {
+  margin: 0;
+  font-size: clamp(1.05rem, 1vw + 0.85rem, 1.35rem); /* was var(--font-size-sm) */
+  line-height: 1.5;
+}
+
+/* ---- Rules section ---- */
+.rules-page__rules {
+  width: min(1000px, 96vw); /* was 760px */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.rules-page__section-title {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.75rem, 2.5vw + 1rem, 2.5rem); /* was var(--font-size-lg) */
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-primary);
+}
+
+.rules-page__card {
+  padding: var(--space-xl) var(--space-2xl); /* was var(--space-lg) var(--space-xl) */
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: rgba(8, 12, 8, 0.6);
+}
+
+.rules-page__card--accent {
+  border-color: var(--color-accent-orange);
+  box-shadow: inset 0 0 40px -20px var(--color-accent-orange);
+}
+
+.rules-page__card--danger {
+  border-color: var(--color-accent-red);
+  box-shadow: inset 0 0 40px -20px var(--color-accent-red);
+}
+
+.rules-page__card-title {
+  margin: 0 0 var(--space-sm);
+  font-size: clamp(1.15rem, 1.2vw + 0.9rem, 1.5rem); /* was var(--font-size-sm) */
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-primary);
+}
+
+.rules-page__card p {
+  margin: 0 0 var(--space-sm);
+  font-size: clamp(1rem, 0.8vw + 0.85rem, 1.2rem); /* was var(--font-size-sm) */
+  line-height: 1.5;
+}
+
+.rules-page__card p:last-child {
+  margin-bottom: 0;
+}
+
+.rules-page__steps {
+  margin: 0;
+  padding-left: 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  font-size: clamp(1rem, 0.8vw + 0.85rem, 1.2rem); /* was var(--font-size-sm) */
+  line-height: 1.5;
+}
+
+.rules-page__sublist {
+  margin: var(--space-sm) 0 0;
+  padding-left: 1.2em;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  font-size: clamp(1rem, 0.8vw + 0.85rem, 1.2rem); /* was var(--font-size-sm) */
+  line-height: 1.5;
+}
+
+.rules-page__rate-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.rules-page__rate-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) 0; /* was var(--space-xs) */
+  font-size: clamp(1rem, 0.8vw + 0.85rem, 1.2rem); /* was var(--font-size-sm) */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rules-page__rate-list li:last-child {
+  border-bottom: none;
+}
+
+.rules-page__rate-value {
+  font-weight: 700;
+  font-size: clamp(1.05rem, 0.9vw + 0.9rem, 1.3rem);
+  color: var(--color-accent-orange);
+}
+
+/* ---- Footer ---- */
+.rules-page__footer {
+  padding-top: var(--space-lg);
+  text-align: center;
+}
+
+.rules-page__footer p {
+  margin: 0;
+  font-size: clamp(1.1rem, 1vw + 0.9rem, 1.4rem); /* was var(--font-size-sm) */
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 600px) {
+  .rules-page__hero,
+  .rules-page__gm,
+  .rules-page__card {
+    padding: var(--space-lg);
+  }
+}

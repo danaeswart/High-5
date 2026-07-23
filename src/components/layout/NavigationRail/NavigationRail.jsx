@@ -15,8 +15,8 @@ import { HomeIcon, UserIcon, BookIcon, SettingsIcon, TrophyIcon } from "../../..
 function NavigationRail({ activeSection = "dashboard", onNavigate = () => {} }) {
   const destinations = [
     { key: "dashboard", label: "Dashboard", icon: <HomeIcon /> },
-    { key: "subjects", label: "Subjects", icon: <UserIcon /> },
-    { key: "rulebook", label: "Rulebook", icon: <BookIcon /> },
+    // { key: "subjects", label: "Subjects", icon: <UserIcon /> },
+    { key: "rules", label: "Rules", icon: <BookIcon /> },
     { key: "leaderboard", label: "Leaderboard", icon: <TrophyIcon /> },
   ];
 

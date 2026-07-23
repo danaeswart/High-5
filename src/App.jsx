@@ -1,12 +1,14 @@
 import { useState } from "react";
 import DashboardPage from "./pages/DashboardPage";
 import LeaderboardPage from "./pages/LeaderboardPage";
+import RulesPage from "./pages/RulesPage";
 import RumbleScreenPage from "./pages/RumbleScreenPage";
 import { usePlayerInventory } from "./hooks/usePlayerInventory";
 import { useDepartureTimer } from "./hooks/useDepartureTimer";
 import { pickRandomAlert } from "./data/rumbleAlerts";
 
-const NAVIGABLE_PAGES = new Set(["dashboard", "leaderboard", "rumble"]);
+
+const NAVIGABLE_PAGES = new Set(["dashboard", "leaderboard", "rumble", "rules"]);
 
 function App() {
   const [currentPage, setCurrentPage] = useState("dashboard");
@@ -69,6 +71,15 @@ function App() {
       />
     );
   }
+  if (currentPage === "rules") {
+  return (
+    <RulesPage
+      onBack={() => setCurrentPage("dashboard")}
+      activeSection={currentPage}
+      onNavigate={handleNavigate}
+    />
+  );
+}
 
   return (
     <DashboardPage
