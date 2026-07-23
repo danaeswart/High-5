@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import "./DashboardPage.css";
 import { DashboardLayout } from "../../components/layout";
+import { pickRandomQuestion } from "../../data/interrogationQuestions";
+import {useEffect} from "react";
 import {
   MissionStatusPanel,
   LiveSubjectsPanel,
@@ -8,7 +10,7 @@ import {
   DepartureTimerPanel,
   TowerRumblePanel,
   InterrogationPanel,
-   
+    InterrogationModal,
   HerdPoolPanel,
   PlayerProfileModal,
   AddPlayerModal,
@@ -75,10 +77,23 @@ function DashboardPage({
   onNavigate,
 }) {
   const [selectedSubjectId, setSelectedSubjectId] = useState(players[0]?.id ?? "");
+
+
   const [activeProfileId, setActiveProfileId] = useState(null);
   const [addPlayerSlotNumber, setAddPlayerSlotNumber] = useState(null);
   const [isTradeModalOpen, setIsTradeModalOpen] = useState(false);
   const [isStopGameConfirmOpen, setIsStopGameConfirmOpen] = useState(false);
+  const [interrogationSession, setInterrogationSession] = useState(null); // { player, question }
+
+
+
+  // ADD THIS — keeps selectedSubjectId valid as players are added/removed
+  useEffect(() => {
+    const stillValid = players.some((player) => player.id === selectedSubjectId);
+    if (!stillValid && players.length > 0) {
+      setSelectedSubjectId(players[0].id);
+    }
+  }, [players, selectedSubjectId]);
 
   const subjectOptions = useMemo(
     () => players.map((player) => ({ value: player.id, label: `${player.name} — ${player.tierLabel}` })),
@@ -174,8 +189,9 @@ function DashboardPage({
   selectedSubjectId={selectedSubjectId}
   onSelectSubject={setSelectedSubjectId}
   onInterrogate={() => {
-    const subjectName = players.find((player) => player.id === selectedSubjectId)?.name ?? "Unknown subject";
-    addLogEntry(`${subjectName} was interrogated.`, "success");
+    const subject = players.find((player) => player.id === selectedSubjectId);
+    if (!subject) return;
+    setInterrogationSession({ player: subject, question: pickRandomQuestion() });
   }}
   onOpenTrade={() => setIsTradeModalOpen(true)}
 />
@@ -232,6 +248,23 @@ function DashboardPage({
           onCancel={() => setIsStopGameConfirmOpen(false)}
         />
       )}
+
+      {interrogationSession && (
+  <InterrogationModal
+    player={interrogationSession.player}
+    question={interrogationSession.question}
+    onClose={() => setInterrogationSession(null)}
+    onCorrect={() => {
+      addLogEntry(`${interrogationSession.player.name} passed interrogation!`, "success");
+    }}
+    onWrong={(rarity) => {
+      const label = cowRarities.find((entry) => entry.rarity === rarity)?.label.split(" (")[0] ?? rarity;
+      adjustCowCount(interrogationSession.player.id, rarity, -1);
+      addLogEntry(`${interrogationSession.player.name} failed interrogation and forfeited 1 ${label} cow.`, "alert");
+    }}
+  />
+)}
+
     </div>
   );
 }

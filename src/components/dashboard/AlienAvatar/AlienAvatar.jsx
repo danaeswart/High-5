@@ -1,4 +1,5 @@
 import "./AlienAvatar.css";
+import alien from "../../../assets/images/mission-alien.png";
 
 /**
  * AlienAvatar
@@ -24,8 +25,7 @@ function AlienAvatar({ imageSrc, altText = "Alien character artwork", className 
         <img className="alien-avatar__image" src={imageSrc} alt={altText} />
       ) : (
         <div className="alien-avatar__placeholder" role="img" aria-label={altText}>
-          <span className="alien-avatar__placeholder-title">Alien Avatar</span>
-          <span className="alien-avatar__placeholder-hint">Drop image in src/assets/images/</span>
+          <img className="alien-avatar__placeholder-image" src={alien} alt="" />
         </div>
       )}
     </div>
