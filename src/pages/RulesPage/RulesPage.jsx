@@ -109,7 +109,7 @@ function RulesPage({ onBack, activeSection, onNavigate }) {
           <h3 className="rules-page__card-title">Escaping (Win Condition)</h3>
           <p>
             Once on Tier 3, banking your escape requires{" "}
-            <strong>1 Gold cow + 3 Orange + 5 Red</strong>.
+            <strong>1 Gold cow + 2 Orange +  3 Red </strong>.
           </p>
           <p className="rules-page__emphasis">
             The first player to bank their full escape combo wins the game.

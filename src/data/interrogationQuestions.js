@@ -16,10 +16,32 @@
 
 export const interrogationQuestions = [
   {
-    id: "baby-cow",
-    question: "What is a baby cow called?",
-    options: ["Kid", "Calf", "Foal", "Cub"],
+    id: "spoon-weapon",
+    question: "If you had to kill an alien instantly, which weapon would you use?",
+    options: ["A spoon", "A rocket launcher", "Strongly worded letter", "Interpretive dance"],
+    correctIndex: 0,
+  },
+  {
+    id: "cow-abduction-reason",
+    question: "Why do aliens actually abduct cows?",
+    options: [
+      "They're bored",
+      "Cows make great snacks",
+      "Cows are secretly the government",
+      "It's a dare",
+    ],
     correctIndex: 1,
+  },
+  {
+    id: "escape-plan",
+    question: "Best way to escape a UFO mid-flight?",
+    options: [
+      "Ask nicely",
+      "Fake a stomach ache",
+      "Challenge the alien to a dance-off",
+      "Just don't, you're in space",
+    ],
+    correctIndex: 3,
   },
   {
     id: "cow-stomachs",
@@ -28,10 +50,22 @@ export const interrogationQuestions = [
     correctIndex: 2,
   },
   {
+    id: "alien-weakness",
+    question: "What is every alien's greatest weakness?",
+    options: ["Sunlight", "Small talk", "Wifi passwords", "Being complimented"],
+    correctIndex: 3,
+  },
+  {
     id: "cow-sleep",
     question: "On average, how many hours a day does a cow sleep?",
     options: ["1 hour", "4 hours", "8 hours", "12 hours"],
     correctIndex: 1,
+  },
+  {
+    id: "ufo-parking",
+    question: "Where does a UFO legally park on Earth?",
+    options: ["Anywhere, it's a UFO", "Disabled parking, no shame", "Crop circle", "Behind Walmart"],
+    correctIndex: 2,
   },
   {
     id: "cow-breeds",
@@ -40,10 +74,32 @@ export const interrogationQuestions = [
     correctIndex: 0,
   },
   {
+    id: "confess-first",
+    question: "Under interrogation, what would you confess to first?",
+    options: [
+      "Everything, immediately",
+      "Nothing, I'm a vault",
+      "Something completely unrelated",
+      "I'd try to negotiate snacks",
+    ],
+    correctIndex: 1,
+  },
+  {
     id: "cow-color-vision",
     question: "Are cows colorblind to the color red?",
     options: ["Yes", "No", "Only at night", "Only calves"],
     correctIndex: 0,
+  },
+  {
+    id: "worst-abductee",
+    question: "What would make you the worst possible abductee?",
+    options: [
+      "I'd try to make friends with them",
+      "I'd complain about the seating",
+      "I'd ask to be returned early",
+      "All of the above, honestly",
+    ],
+    correctIndex: 3,
   },
 ];
 
