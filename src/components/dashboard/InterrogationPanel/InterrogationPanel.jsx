@@ -2,25 +2,13 @@ import "./InterrogationPanel.css";
 import { Panel, SelectField, Button } from "../../common";
 import { InfoIcon, RefreshIcon } from "../../../assets/icons";
 
-/**
- * InterrogationPanel
- * Control card used to select a subject and launch an interrogation
- * round, plus a secondary control to open a cow Trade Request for that
- * subject.
- *
- * @param {object} props
- * @param {{ value: string, label: string }[]} props.subjectOptions - Selectable subjects for interrogation.
- * @param {string} props.selectedSubjectId - Currently selected subject id.
- * @param {(subjectId: string) => void} props.onSelectSubject - Called when the dropdown selection changes.
- * @param {() => void} [props.onInterrogate] - Called when "Interrogate" is clicked.
- * @param {() => void} [props.onOpenTrade] - Called when "Trade Request" is clicked.
- */
 function InterrogationPanel({
   subjectOptions,
   selectedSubjectId,
   onSelectSubject,
   onInterrogate = () => {},
   onOpenTrade = () => {},
+  onDrawCard = () => {}, // ADD THIS
 }) {
   return (
     <Panel title="Interrogate Subject">
@@ -40,6 +28,11 @@ function InterrogationPanel({
 
         <Button variant="outline-green" icon={<RefreshIcon />} fullWidth onClick={onOpenTrade}>
           Trade Request
+        </Button>
+
+        {/* ADD THIS */}
+        <Button variant="solid-orange" icon={<RefreshIcon />} fullWidth onClick={onDrawCard}>
+          Draw a Card
         </Button>
       </div>
     </Panel>

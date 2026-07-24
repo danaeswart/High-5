@@ -84,7 +84,7 @@ function DashboardPage({
   const [isTradeModalOpen, setIsTradeModalOpen] = useState(false);
   const [isStopGameConfirmOpen, setIsStopGameConfirmOpen] = useState(false);
   const [interrogationSession, setInterrogationSession] = useState(null); // { player, question }
-
+ const [drawnCardType, setDrawnCardType] = useState(null); // "advantage" | "disadvantage" | null
 
 
   // ADD THIS — keeps selectedSubjectId valid as players are added/removed
@@ -147,6 +147,8 @@ function DashboardPage({
     onStopGame();
   };
 
+  
+
   const mainContent = (
     <>
       <MissionStatusPanel
@@ -184,7 +186,7 @@ function DashboardPage({
   onForceRumble={onTriggerRumble}
 />
 
-      <InterrogationPanel
+     <InterrogationPanel
   subjectOptions={subjectOptions}
   selectedSubjectId={selectedSubjectId}
   onSelectSubject={setSelectedSubjectId}
@@ -194,6 +196,11 @@ function DashboardPage({
     setInterrogationSession({ player: subject, question: pickRandomQuestion() });
   }}
   onOpenTrade={() => setIsTradeModalOpen(true)}
+  onDrawCard={() => {
+    const type = Math.random() < 0.5 ? "advantage" : "disadvantage";
+    setDrawnCardType(type);
+    addLogEntry(`Card drawn: ${type === "advantage" ? "Advantage" : "Disadvantage"}`, type === "advantage" ? "reward" : "alert");
+  }}
 />
 
       <HerdPoolPanel herdPool={herdPool} />
@@ -238,6 +245,23 @@ function DashboardPage({
         />
       )}
 
+      {drawnCardType && (
+  <div className="draw-card-modal__overlay" onClick={() => setDrawnCardType(null)}>
+    <div
+      className={`draw-card-modal ${drawnCardType === "advantage" ? "draw-card-modal--advantage" : "draw-card-modal--disadvantage"}`}
+      onClick={(event) => event.stopPropagation()}
+    >
+      <h2 className="draw-card-modal__text">
+        {drawnCardType === "advantage" ? "Pull an Advantage card" : "Pull a Disadvantage card"}
+      </h2>
+      <button type="button" className="draw-card-modal__close" onClick={() => setDrawnCardType(null)}>
+        Continue
+      </button>
+    </div>
+  </div>
+)}
+      
+
       {isStopGameConfirmOpen && (
         <ConfirmModal
           title="Stop the Game?"
@@ -262,6 +286,8 @@ function DashboardPage({
       adjustCowCount(interrogationSession.player.id, rarity, -1);
       addLogEntry(`${interrogationSession.player.name} failed interrogation and forfeited 1 ${label} cow.`, "alert");
     }}
+
+    
   />
 )}
 
